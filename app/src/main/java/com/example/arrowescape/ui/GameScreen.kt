@@ -167,37 +167,36 @@ private fun DrawScope.drawArrowTile(
     val center = Offset(topLeft.x + scaledSize / 2f, topLeft.y + scaledSize / 2f)
 
     if (highlight) {
-        drawRoundRect(
-            color = Color(0xFFFACC15),
-            topLeft = Offset(topLeft.x - 6f, topLeft.y - 6f),
-            size = Size(scaledSize + 12f, scaledSize + 12f),
-            cornerRadius = CornerRadius(scaledSize * 0.25f)
+        drawCircle(
+            color = Color(0xFFFACC15).copy(alpha = 0.35f),
+            radius = scaledSize * 0.48f,
+            center = center
         )
     }
 
-    drawRoundRect(
-        color = color,
-        topLeft = topLeft,
-        size = Size(scaledSize, scaledSize),
-        cornerRadius = CornerRadius(scaledSize * 0.22f)
-    )
-
     rotate(degrees = angle, pivot = center) {
-        val arrowR = scaledSize * 0.28f
+        val arrowR = scaledSize * 0.34f
+        val headWidth = scaledSize * 0.28f
+        val headY = center.y - arrowR + (scaledSize * 0.28f)
+
         val path = Path().apply {
-            moveTo(center.x, center.y - arrowR)
-            lineTo(center.x + arrowR, center.y + arrowR * 0.2f)
-            moveTo(center.x, center.y - arrowR)
-            lineTo(center.x - arrowR, center.y + arrowR * 0.2f)
+            // Left wing of arrowhead
+            moveTo(center.x - headWidth, headY)
+            lineTo(center.x, center.y - arrowR)
+            // Right wing of arrowhead
+            lineTo(center.x + headWidth, headY)
+            // Shaft
             moveTo(center.x, center.y - arrowR)
             lineTo(center.x, center.y + arrowR)
         }
+
         drawPath(
             path = path,
-            color = Color.White,
+            color = color,
             style = androidx.compose.ui.graphics.drawscope.Stroke(
-                width = scaledSize * 0.11f,
-                cap = StrokeCap.Round
+                width = scaledSize * 0.14f,
+                cap = StrokeCap.Round,
+                join = androidx.compose.ui.graphics.StrokeJoin.Round
             )
         )
     }
